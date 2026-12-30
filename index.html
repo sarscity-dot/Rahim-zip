@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -29,12 +29,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,.board:focus-visib
 
 #fatal{display:none;background:#fef2f2;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
 
-.brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 0}
+.top{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--or1),var(--or3));display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(234,88,12,.35)}
+h1{font-size:20px;margin:0;font-weight:800}
+.brand{justify-content:center;padding:4px 0 0}
 .brandName{font-family:"Pacifico",cursive;font-weight:400;font-size:44px;line-height:1.2;color:#1e3a8a;margin:0;letter-spacing:.5px;text-shadow:0 2px 0 rgba(30,58,138,.12)}
-.langSwitch{display:inline-flex;background:#e2e8f0;border-radius:999px;padding:3px;gap:3px}
-.langSwitch button{border:0;background:transparent;border-radius:999px;min-height:30px;padding:0 12px;font-size:13px;font-weight:700;color:var(--muted)}
-.langSwitch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-
 .playerActs{display:flex;gap:8px;margin-top:8px}
 .playerActs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:0 10px}
 .playerActs button.danger{color:var(--danger);border-color:#fecaca}
@@ -69,11 +68,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,.board:focus-visib
 .seg button:active{transform:scale(.96)}
 .seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,23,42,.12)}
 
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.toggle{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.06)}
 .switch{position:relative;width:48px;height:28px;border-radius:999px;background:#cbd5e1;border:0;transition:background .3s var(--ease);flex:none}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s var(--ease)}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s var(--ease)}
 .switch[aria-checked="true"]{background:var(--or1)}
-.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.switch[aria-checked="true"]::after{transform:translateX(-20px)}
 
 .stats{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;box-shadow:0 1px 2px rgba(15,23,42,.06)}
 .stat span{display:block;font-size:11px;color:var(--muted);font-weight:600}
@@ -118,7 +117,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,.board:focus-visib
 .check{width:58px;height:58px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,var(--or1),var(--or3));display:grid;place-items:center;color:#fff;font-size:28px;font-weight:800;animation:pop .5s var(--ease)}
 .card2 h2{margin:0;font-size:24px}
 .card2 p{margin:0;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.7}
-.card2 p.hintLine{color:var(--ink);font-weight:700}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
@@ -129,65 +127,61 @@ button:focus-visible,select:focus-visible,input:focus-visible,.board:focus-visib
 </style>
 </head>
 <body>
-<noscript><div style="padding:16px;color:#991b1b">JavaScript muss aktiviert sein, damit das Spiel läuft. / يجب تفعيل JavaScript لتشغيل اللعبة.</div></noscript>
+<noscript><div style="padding:16px;color:#991b1b">يجب تفعيل JavaScript لتشغيل اللعبة.</div></noscript>
 <div class="app">
 
   <div id="fatal"></div>
 
-  <div class="brand">
+  <div class="top brand">
     <h1 class="brandName">Rahim</h1>
-    <div class="langSwitch" role="group" aria-label="Sprache / اللغة">
-      <button id="langDe" data-lang="de" aria-pressed="true">Deutsch</button>
-      <button id="langAr" data-lang="ar" aria-pressed="false">العربية</button>
-    </div>
   </div>
 
   <div class="card">
     <div class="playerRow">
-      <select id="player" class="pick" data-i18n-aria="currentPlayer"></select>
+      <select id="player" class="pick" aria-label="اللاعب الحالي"></select>
     </div>
     <div class="addRow">
-      <input id="pname" type="text" maxlength="20" data-i18n-ph="newPlayerPh" data-i18n-aria="newPlayerPh">
-      <button id="padd">Hinzufügen</button>
+      <input id="pname" type="text" maxlength="20" placeholder="اسم لاعب جديد" aria-label="اسم لاعب جديد">
+      <button id="padd">إضافة</button>
     </div>
     <div class="playerActs">
-      <button id="renBtn">Namen ändern</button>
-      <button id="delPlayer" class="danger" data-i18n="deletePlayer">Spieler löschen</button>
+      <button id="renBtn">تعديل الاسم</button>
+      <button id="delPlayer" class="danger">حذف اللاعب</button>
     </div>
     <div id="pmsg" role="status" aria-live="polite"></div>
     <div class="playerStats" id="pstats"></div>
 
     <details class="histBox" id="histBox">
-      <summary data-i18n="history">Verlauf des aktuellen Spielers</summary>
+      <summary>سجل اللاعب الحالي</summary>
       <ul class="histList" id="histList"></ul>
       <div class="histActions">
-        <button class="danger" id="clearOne" data-i18n="clearOne">Verlauf dieses Spielers löschen</button>
-        <button class="danger" id="clearAll" data-i18n="clearAll">Verlauf aller löschen</button>
+        <button class="danger" id="clearOne">حذف سجل هذا اللاعب</button>
+        <button class="danger" id="clearAll">حذف سجل الجميع</button>
       </div>
     </details>
   </div>
 
-  <div class="seg" id="levels" role="group" data-i18n-aria="levelsLabel">
-    <button data-idx="0">Leicht 5×5</button>
-    <button data-idx="1">Mittel 6×6</button>
-    <button data-idx="2">Schwer 7×7</button>
-    <button data-idx="3">Experte 8×8</button>
+  <div class="seg" id="levels" role="group" aria-label="مستوى الصعوبة">
+    <button data-idx="0">سهل 5×5</button>
+    <button data-idx="1">متوسط 6×6</button>
+    <button data-idx="2">صعب 7×7</button>
+    <button data-idx="3">خبير 8×8</button>
   </div>
 
   <div class="toggle">
-    <span data-i18n="autoLabel">Stufe automatisch anpassen</span>
-    <button class="switch" id="auto" role="switch" aria-checked="true" data-i18n-aria="autoLabel"></button>
+    <span>تبديل المستوى تلقائياً بعد الفوز</span>
+    <button class="switch" id="auto" role="switch" aria-checked="true" aria-label="تبديل المستوى تلقائياً"></button>
   </div>
 
   <div class="stats">
-    <div class="stat"><span data-i18n="time">Zeit</span><b id="time">0:00</b></div>
-    <div class="stat"><span data-i18n="moves">Züge</span><b id="moves">0</b></div>
-    <div class="stat"><span data-i18n="hints">Hinweise</span><b id="hints">0</b></div>
-    <div class="stat"><span data-i18n="bestTime">Bestzeit</span><b id="best">–</b></div>
+    <div class="stat"><span>الوقت</span><b id="time">0:00</b></div>
+    <div class="stat"><span>الخطوات</span><b id="moves">0</b></div>
+    <div class="stat"><span>التلميحات</span><b id="hints">0</b></div>
+    <div class="stat"><span>الأفضل</span><b id="best">–</b></div>
   </div>
 
   <div class="boardWrap">
-    <div class="board" id="board" tabindex="0" dir="ltr" data-i18n-aria="boardAria">
+    <div class="board" id="board" tabindex="0" dir="ltr" aria-label="لوحة اللعب. الأسهم للتنقل، Enter للإضافة، Backspace للتراجع">
       <div class="grid" id="grid"></div>
       <svg id="svg" viewBox="0 0 6 6" preserveAspectRatio="none">
         <defs>
@@ -205,133 +199,41 @@ button:focus-visible,select:focus-visible,input:focus-visible,.board:focus-visib
   <div id="msg" role="status" aria-live="polite"></div>
 
   <div class="btns">
-    <button class="btn" id="undo" data-i18n="undo">Zurück</button>
-    <button class="btn" id="reset" data-i18n="reset">Neustart</button>
-    <button class="btn hintBtn" id="hint" data-i18n="hint">Hinweis</button>
+    <button class="btn" id="undo">تراجع</button>
+    <button class="btn" id="reset">إعادة</button>
+    <button class="btn hintBtn" id="hint">تلميح</button>
   </div>
-  <button class="primary" id="new" data-i18n="newPuzzle">Neues Rätsel</button>
+  <button class="primary" id="new">لغز جديد</button>
 
   <div class="info">
-    <div data-i18n-html="rulesHtml"></div>
-    <div data-i18n-html="mobileHtml"></div>
-    <div data-i18n-html="hintHtml"></div>
+    <b>القواعد:</b> صِل الأرقام بالترتيب من <b>1</b> حتى آخر رقم، واملأ <b>كل الخانات</b> مرة واحدة فقط.<br>
+    <b>على الجوال:</b> اضغط الرقم 1 واسحب إصبعك. اسحب للخلف للتراجع، أو اضغط خانة في المسار لقصّه من هناك.<br>
+    <b>التلميح:</b> يضيء الخانة التالية الصحيحة من وضعك الحالي. اضغط عليها لتضعها.
   </div>
 </div>
 
 <div class="overlay" id="overlay">
   <div class="card2">
     <div class="check">✓</div>
-    <h2 id="winTitle">Gut gemacht!</h2>
+    <h2 id="winTitle">أحسنت!</h2>
     <p id="winText"></p>
-    <p id="winHint" class="hintLine"></p>
-    <button class="primary" id="again">Neues Rätsel</button>
+    <button class="primary" id="again">لغز جديد</button>
   </div>
 </div>
 
 <script>
-/* ---------- Übersetzungen ---------- */
-const I18N = {
-  de: {
-    currentPlayer: 'Aktueller Spieler',
-    newPlayerPh: 'Neuer Spielername',
-    add: 'Hinzufügen', save: 'Speichern', cancel: 'Abbrechen', rename: 'Namen ändern',
-    deletePlayer: 'Spieler löschen',
-    history: 'Verlauf des aktuellen Spielers',
-    clearOne: 'Verlauf dieses Spielers löschen', clearAll: 'Verlauf aller löschen',
-    levelsLabel: 'Schwierigkeitsgrad',
-    levels: ['Leicht', 'Mittel', 'Schwer', 'Experte'],
-    autoLabel: 'Stufe automatisch anpassen',
-    time: 'Zeit', moves: 'Züge', hints: 'Hinweise', bestTime: 'Bestzeit',
-    movesShort: 'Züge', hintsShort: 'Hinweise',
-    boardAria: 'Spielfeld. Pfeiltasten zum Bewegen, Enter zum Hinzufügen, Backspace zum Zurücknehmen',
-    undo: 'Zurück', reset: 'Neustart', hint: 'Hinweis', newPuzzle: 'Neues Rätsel',
-    rulesHtml: '<b>Regeln:</b> Verbinde die Zahlen der Reihe nach von <b>1</b> bis zur letzten Zahl und fülle <b>jedes Feld</b> genau einmal.',
-    mobileHtml: '<b>Auf dem Handy:</b> Tippe auf die 1 und ziehe mit dem Finger. Zurückziehen macht rückgängig, oder tippe auf ein Feld im Pfad, um ab dort zu kürzen.',
-    hintHtml: '<b>Hinweis:</b> Markiert das nächste richtige Feld ab deinem aktuellen Stand. Tippe darauf, um es zu setzen.',
-    win: 'Gut gemacht!', excellent: 'Ausgezeichnet!',
-    winText: 'Zeit: {t} · Züge: {m} · Hinweise: {h}',
-    upLevel: 'Nächstes Level: {lv}', downLevel: 'Etwas leichter: {lv}', sameLevel: 'Bleibt auf {lv}',
-    continueBtn: 'Weiter: {lv}',
-    start: 'Starte bei der 1 und verbinde die Zahlen der Reihe nach.',
-    nextNumber: 'Die nächste Zahl ist {n}',
-    gotoStart: 'Starte mit Feld 1 bei {rc}. Tippe darauf.',
-    nextStep: 'Nächster Schritt: {rc}{num}. Tippe auf das markierte Feld.',
-    numPart: ' (Zahl {n})',
-    backtrack: 'Dein Weg ist blockiert. Geh zurück zu {rc} (markiertes Feld) und zieh von dort weiter. Oder tippe auf «Zurück».',
-    blocked: 'Dein Weg ist blockiert. Tippe auf «Neustart» und beginne neu.',
-    resumed: 'Weiter, wo du aufgehört hast.',
-    resetMsg: 'Neustart. Beginne bei der 1.',
-    rc: 'Zeile {r}, Spalte {c}',
-    dupName: 'Dieser Name ist bereits vergeben. Wähle einen anderen.',
-    emptyName: 'Bitte zuerst einen Spielernamen eingeben.',
-    emptyRename: 'Der Name darf nicht leer sein.',
-    renamed: 'Name geändert.', playerDeleted: 'Spieler gelöscht.',
-    defaultPlayer: 'Spieler 1',
-    confirmAgain: 'Zum Bestätigen noch einmal tippen',
-    histOne: 'Verlauf dieses Spielers gelöscht.', histAll: 'Verlauf aller Spieler gelöscht.',
-    noHist: 'Noch kein Verlauf.',
-    stats: 'Siege: {n} · Bestzeiten: {b}',
-    histLine: '{lv} {n}×{n} · {t} · {ml} {m} · {hl} {h}',
-    fatal: 'Fehler beim Start: {e}', unknown: 'unbekannt'
-  },
-  ar: {
-    currentPlayer: 'اللاعب الحالي',
-    newPlayerPh: 'اسم لاعب جديد',
-    add: 'إضافة', save: 'حفظ', cancel: 'إلغاء', rename: 'تعديل الاسم',
-    deletePlayer: 'حذف اللاعب',
-    history: 'سجل اللاعب الحالي',
-    clearOne: 'حذف سجل هذا اللاعب', clearAll: 'حذف سجل الجميع',
-    levelsLabel: 'مستوى الصعوبة',
-    levels: ['سهل', 'متوسط', 'صعب', 'خبير'],
-    autoLabel: 'تغيير المستوى تلقائياً',
-    time: 'الوقت', moves: 'الخطوات', hints: 'التلميحات', bestTime: 'الأفضل',
-    movesShort: 'الخطوات', hintsShort: 'التلميحات',
-    boardAria: 'لوحة اللعب. الأسهم للتنقل، Enter للإضافة، Backspace للتراجع',
-    undo: 'تراجع', reset: 'إعادة', hint: 'تلميح', newPuzzle: 'لغز جديد',
-    rulesHtml: '<b>القواعد:</b> صِل الأرقام بالترتيب من <b>1</b> حتى آخر رقم، واملأ <b>كل خانة</b> مرة واحدة فقط.',
-    mobileHtml: '<b>على الجوال:</b> اضغط الرقم 1 واسحب إصبعك. اسحب للخلف للتراجع، أو اضغط خانة في المسار لقصّه من هناك.',
-    hintHtml: '<b>التلميح:</b> يضيء الخانة التالية الصحيحة من وضعك الحالي. اضغط عليها لتضعها.',
-    win: 'أحسنت!', excellent: 'ممتاز!',
-    winText: 'الوقت: {t} · الخطوات: {m} · التلميحات: {h}',
-    upLevel: 'المستوى التالي: {lv}', downLevel: 'أسهل قليلاً: {lv}', sameLevel: 'يبقى على {lv}',
-    continueBtn: 'متابعة: {lv}',
-    start: 'ابدأ من الرقم 1 وصِل الأرقام بالترتيب.',
-    nextNumber: 'الرقم التالي هو {n}',
-    gotoStart: 'ابدأ من الخانة 1 في {rc}. اضغط عليها.',
-    nextStep: 'الخطوة التالية: {rc}{num}. اضغط الخانة المضيئة.',
-    numPart: ' (الرقم {n})',
-    backtrack: 'طريقك مسدود. ارجع إلى {rc} (الخانة المضيئة)، ثم اسحب من هناك. أو اضغط «تراجع».',
-    blocked: 'طريقك مسدود. اضغط «إعادة» وابدأ من جديد.',
-    resumed: 'تابع من حيث توقفت.',
-    resetMsg: 'تمت الإعادة. ابدأ من الرقم 1.',
-    rc: 'الصف {r}، العمود {c}',
-    dupName: 'هذا الاسم مستخدم بالفعل، اختر اسماً آخر.',
-    emptyName: 'اكتب اسم اللاعب أولاً.',
-    emptyRename: 'الاسم لا يمكن أن يكون فارغاً.',
-    renamed: 'تم تغيير الاسم.', playerDeleted: 'تم حذف اللاعب.',
-    defaultPlayer: 'لاعب 1',
-    confirmAgain: 'اضغط مرة أخرى للتأكيد',
-    histOne: 'تم حذف سجل هذا اللاعب.', histAll: 'تم حذف سجل جميع اللاعبين.',
-    noHist: 'لا يوجد سجل بعد.',
-    stats: 'الفوز: {n} · أفضل الأوقات: {b}',
-    histLine: '{lv} {n}×{n} · {t} · {ml} {m} · {hl} {h}',
-    fatal: 'خطأ في التشغيل: {e}', unknown: 'غير معروف'
-  }
-};
-
 /* ---------- Fehleranzeige ---------- */
 window.addEventListener('error', e => {
   const f = document.getElementById('fatal');
-  if (f) { f.style.display = 'block'; f.textContent = t('fatal', { e: e.message || t('unknown') }); }
+  if (f) { f.style.display = 'block'; f.textContent = 'خطأ في التشغيل: ' + (e.message || 'غير معروف'); }
 });
 
 /* ---------- Stufen ---------- */
-// target = Zielzeit in ms, nach der eine Stufe als "zügig" gilt
 const LV = [
-  { n: 5, k: 5,  target: 60000 },
-  { n: 6, k: 8,  target: 120000 },
-  { n: 7, k: 10, target: 240000 },
-  { n: 8, k: 12, target: 360000 }
+  { n: 5, k: 5,  t: 'سهل' },
+  { n: 6, k: 8,  t: 'متوسط' },
+  { n: 7, k: 10, t: 'صعب' },
+  { n: 8, k: 12, t: 'خبير' }
 ];
 
 /* ---------- Datenbank: Spieler, Spielstand, Verlauf, Bestzeiten ---------- */
@@ -339,7 +241,7 @@ const KEY = 'zipTrainerV4';
 let memDB = null;
 function defaultDB() {
   const id = 'p1';
-  return { players: [{ id, name: I18N.de.defaultPlayer }], cur: id, games: {}, hist: { [id]: [] }, best: { [id]: {} }, auto: true, lang: 'de' };
+  return { players: [{ id, name: 'لاعب 1' }], cur: id, games: {}, hist: { [id]: [] }, best: { [id]: {} }, auto: true };
 }
 function loadDB() {
   try {
@@ -352,19 +254,10 @@ function loadDB() {
   return memDB || defaultDB();
 }
 let db = loadDB();
-let lang = db.lang === 'ar' ? 'ar' : 'de';
 function saveDB() {
   memDB = db;
   try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* Arbeitsspeicher bleibt */ }
 }
-
-function t(key, vars) {
-  const dict = I18N[lang] || I18N.de;
-  let s = dict[key] !== undefined ? dict[key] : (I18N.de[key] !== undefined ? I18N.de[key] : key);
-  if (vars) s = s.replace(/\{(\w+)\}/g, (_, x) => (vars[x] !== undefined ? vars[x] : ''));
-  return s;
-}
-function lvName(i) { return I18N[lang].levels[i]; }
 
 /* ---------- Spielzustand ---------- */
 let li = 1, n = 6, N = 36, K = 8;
@@ -375,7 +268,6 @@ let moves = 0, hints = 0;
 let t0 = null, elapsed = 0;
 let hintCell = null;
 let nextTimer = null;
-let pendingLevel = null;
 let best = {};
 const badgeEls = {};
 
@@ -393,7 +285,6 @@ function applyGame(g) {
 }
 function saveState() {
   db.auto = auto;
-  db.lang = lang;
   if (db.cur) {
     db.games[db.cur] = gameObj();
     db.best[db.cur] = best;
@@ -448,7 +339,6 @@ function cancelNext() {
 
 function newGame() {
   cancelNext();
-  pendingLevel = null;
   N = n * n;
   let p = null;
   for (let i = 0; i < 30 && !p; i++) p = randomHam();
@@ -464,7 +354,7 @@ function newGame() {
   path = []; cursor = 0; moves = 0; hints = 0;
   won = false; elapsed = 0; t0 = null; hintCell = null;
   $('overlay').classList.remove('show');
-  msg(t('start'));
+  msg('ابدأ من الرقم 1 وصِل الأرقام بالترتيب.');
   build();
   render();
   markLevel();
@@ -527,7 +417,7 @@ function canAdd(c) {
 function step(c) {
   if (path.length >= 2 && c === path[path.length - 2]) { path.pop(); return true; }
   if (canAdd(c)) { path.push(c); moves++; startClock(); return true; }
-  if (nums[c] && !path.includes(c)) msg(t('nextNumber', { n: lastNum() + 1 || 1 }), 'warn');
+  if (nums[c] && !path.includes(c)) msg(`الرقم التالي هو ${lastNum() + 1 || 1}`, 'warn');
   return false;
 }
 function press(c) {
@@ -542,45 +432,28 @@ function afterChange() {
   if (path.length === N && lastNum() === K && !won) finish();
   render();
 }
-
-/* Stufe nach dem Sieg: zügig -> höher, langsam oder viele Hinweise -> tiefer */
-function decideLevel(ms, hintCount) {
-  const target = LV[li].target;
-  if (hintCount >= 3 || ms >= target * 1.5) return Math.max(0, li - 1);
-  if (hintCount <= 1 && ms <= target * 0.75) return Math.min(LV.length - 1, li + 1);
-  return li;
-}
-function levelLine(lv) {
-  if (lv > li) return t('upLevel', { lv: lvName(lv) });
-  if (lv < li) return t('downLevel', { lv: lvName(lv) });
-  return t('sameLevel', { lv: lvName(lv) });
-}
 function finish() {
   won = true; stopClock();
-  const ms = elapsed;
+  const t = elapsed;
   const pid = db.cur;
   db.hist[pid] = db.hist[pid] || [];
-  db.hist[pid].unshift({ ts: Date.now(), lv: li, n, ms: Math.round(ms), moves, hints });
+  db.hist[pid].unshift({ ts: Date.now(), lv: LV[li].t, n, ms: Math.round(t), moves, hints });
   if (db.hist[pid].length > 300) db.hist[pid].length = 300;
-  if (best[n] === undefined || ms < best[n]) best[n] = ms;
+  if (best[n] === undefined || t < best[n]) best[n] = t;
 
-  pendingLevel = auto ? decideLevel(ms, hints) : li;
-  $('winText').textContent = t('winText', { t: fmt(ms), m: moves, h: hints });
-  $('winTitle').textContent = (li === LV.length - 1 && pendingLevel === li) ? t('excellent') : t('win');
-  $('winHint').textContent = auto ? levelLine(pendingLevel) : '';
-  const btn = $('again');
-  btn.textContent = auto ? t('continueBtn', { lv: lvName(pendingLevel) }) : t('newPuzzle');
-  btn.dataset.next = auto ? '1' : '';
+  $('winText').textContent = `الوقت: ${fmt(t)} · الخطوات: ${moves} · التلميحات: ${hints}`;
+  const canNext = auto && li < LV.length - 1;
+  $('winTitle').textContent = canNext ? 'أحسنت!' : 'ممتاز!';
+  $('again').textContent = canNext ? `المستوى التالي: ${LV[li + 1].t}` : 'لغز جديد';
+  $('again').dataset.next = canNext ? '1' : '';
   $('overlay').classList.add('show');
   msg('');
-  if (auto) nextTimer = setTimeout(goNext, 2500);
+  if (canNext) nextTimer = setTimeout(goNext, 2500);
   renderPlayerInfo();
 }
 function goNext() {
   cancelNext();
-  const target = pendingLevel === null ? li : pendingLevel;
-  pendingLevel = null;
-  setLevel(target);
+  setLevel(li + 1);
 }
 function undo() {
   if (won || !path.length) return;
@@ -635,7 +508,7 @@ function solvable(p) {
 }
 
 /* ---------- Hinweis ---------- */
-function rc(c) { return t('rc', { r: Math.floor(c / n) + 1, c: (c % n) + 1 }); }
+function rc(c) { return `الصف ${Math.floor(c / n) + 1}، العمود ${(c % n) + 1}`; }
 function hint() {
   if (won) return;
   hints++;
@@ -643,7 +516,7 @@ function hint() {
 
   if (path.length === 0) {
     hintCell = nums.indexOf(1);
-    msg(t('gotoStart', { rc: rc(hintCell) }), 'ok');
+    msg(`ابدأ من الخانة 1 في ${rc(hintCell)}. اضغط عليها.`, 'ok');
     return render();
   }
   const last = path[path.length - 1];
@@ -651,19 +524,19 @@ function hint() {
     if (!canAdd(c)) continue;
     if (solvable([...path, c]) !== false) {
       hintCell = c;
-      msg(t('nextStep', { rc: rc(c), num: nums[c] ? t('numPart', { n: nums[c] }) : '' }), 'ok');
+      msg(`الخطوة التالية: ${rc(c)}${nums[c] ? ` (الرقم ${nums[c]})` : ''}. اضغط الخانة المضيئة.`, 'ok');
       return render();
     }
   }
   for (let L = path.length - 1; L >= 1; L--) {
     if (solvable(path.slice(0, L)) !== false) {
       hintCell = path[L - 1];
-      msg(t('backtrack', { rc: rc(hintCell) }), 'warn');
+      msg(`طريقك مسدود. ارجع إلى ${rc(hintCell)} (الخانة المضيئة)، ثم اسحب من هناك. أو اضغط «تراجع».`, 'warn');
       return render();
     }
   }
   hintCell = path[0];
-  msg(t('blocked'), 'warn');
+  msg('طريقك مسدود. اضغط «إعادة» وابدأ من جديد.', 'warn');
   render();
 }
 
@@ -699,39 +572,16 @@ function render() {
 }
 function markLevel() {
   document.querySelectorAll('#levels button').forEach(b => {
-    const i = Number(b.dataset.idx);
-    const on = i === li;
-    b.textContent = `${lvName(i)} ${LV[i].n}×${LV[i].n}`;
+    const on = Number(b.dataset.idx) === li;
     b.classList.toggle('active', on);
     b.setAttribute('aria-pressed', on);
   });
   $('auto').setAttribute('aria-checked', String(auto));
 }
-function msg(text, kind = '') {
+function msg(t, kind = '') {
   const el = $('msg');
-  el.textContent = text;
+  el.textContent = t;
   el.className = kind;
-}
-
-/* ---------- Sprache ---------- */
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
-  $('langDe').setAttribute('aria-pressed', String(lang === 'de'));
-  $('langAr').setAttribute('aria-pressed', String(lang === 'ar'));
-  updateRenameLabels();
-  markLevel();
-  renderPlayers();
-  renderPlayerInfo();
-}
-function setLang(l) {
-  lang = l === 'ar' ? 'ar' : 'de';
-  saveState();
-  applyLang();
 }
 
 /* ---------- Spieler & Verlauf ---------- */
@@ -746,31 +596,27 @@ function renderPlayers() {
   });
   sel.value = db.cur;
 }
-function histLvName(h) {
-  return typeof h.lv === 'number' ? lvName(h.lv) : String(h.lv);
-}
 function renderPlayerInfo() {
   const hist = db.hist[db.cur] || [];
   const b = db.best[db.cur] || {};
   const bestTxt = LV.map(l => `${l.n}×${l.n}: ${b[l.n] !== undefined ? `<b>${fmt(b[l.n])}</b>` : '–'}`).join(' · ');
-  $('pstats').innerHTML = t('stats', { n: `<b>${hist.length}</b>`, b: bestTxt });
+  $('pstats').innerHTML = `الفوز: <b>${hist.length}</b> · أفضل الأوقات: ${bestTxt}`;
 
   const list = $('histList');
   list.innerHTML = '';
   if (!hist.length) {
     const li0 = document.createElement('li');
     li0.className = 'empty';
-    li0.textContent = t('noHist');
+    li0.textContent = 'لا يوجد سجل بعد.';
     list.appendChild(li0);
     return;
   }
-  const locale = lang === 'ar' ? 'ar' : 'de';
   hist.slice(0, 100).forEach(h => {
     const li1 = document.createElement('li');
-    const when = new Date(h.ts).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' });
+    const when = new Date(h.ts).toLocaleString('ar', { dateStyle: 'short', timeStyle: 'short' });
     const a = document.createElement('span'); a.textContent = when;
     const bb = document.createElement('span');
-    bb.textContent = t('histLine', { lv: histLvName(h), n: h.n, t: fmt(h.ms), ml: t('movesShort'), m: h.moves, hl: t('hintsShort'), h: h.hints });
+    bb.textContent = `${h.lv} ${h.n}×${h.n} · ${fmt(h.ms)} · خطوات ${h.moves} · تلميحات ${h.hints}`;
     li1.appendChild(a); li1.appendChild(bb);
     list.appendChild(li1);
   });
@@ -782,7 +628,6 @@ function switchPlayer(id) {
   pmsg('');
   stopClock();
   cancelNext();
-  pendingLevel = null;
   saveState();
   db.cur = id;
   db.hist[id] = db.hist[id] || [];
@@ -793,16 +638,16 @@ function switchPlayer(id) {
   if (g && !g.won && g.sol && g.sol.length === g.N) {
     applyGame(g);
     build(); markLevel(); render();
-    msg(t('resumed'), 'ok');
+    msg('تابع من حيث توقفت.', 'ok');
   } else {
     setLevel(1);
   }
   renderPlayerInfo();
 }
 
-function pmsg(text, kind = 'err') {
+function pmsg(t, kind = 'err') {
   const el = $('pmsg');
-  el.textContent = text;
+  el.textContent = t;
   el.className = kind === 'ok' ? 'ok' : '';
 }
 const normName = s => s.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -810,26 +655,21 @@ function nameTaken(name, exceptId = null) {
   const k = normName(name);
   return db.players.some(p => p.id !== exceptId && normName(p.name) === k);
 }
-function newPlayerId() {
-  return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-}
 let renaming = false;
-function updateRenameLabels() {
-  $('padd').textContent = renaming ? t('save') : t('add');
-  $('renBtn').textContent = renaming ? t('cancel') : t('rename');
-  $('renBtn').classList.toggle('editing', renaming);
-}
 function setRenaming(on) {
   renaming = on;
-  updateRenameLabels();
+  const b = $('padd'), r = $('renBtn');
+  b.textContent = on ? 'حفظ' : 'إضافة';
+  r.textContent = on ? 'إلغاء' : 'تعديل الاسم';
+  r.classList.toggle('editing', on);
   $('pname').value = on ? db.players.find(p => p.id === db.cur).name : '';
   if (on) $('pname').focus();
 }
 function addPlayer() {
   const raw = $('pname').value.trim().replace(/\s+/g, ' ');
-  if (!raw) { pmsg(t('emptyName')); $('pname').focus(); return; }
-  if (nameTaken(raw)) { pmsg(t('dupName')); $('pname').select(); return; }
-  const id = newPlayerId();
+  if (!raw) { pmsg('اكتب اسم اللاعب أولاً.'); $('pname').focus(); return; }
+  if (nameTaken(raw)) { pmsg('هذا الاسم مستخدم بالفعل، اختر اسماً آخر.'); $('pname').select(); return; }
+  const id = 'p' + Date.now().toString(36);
   db.players.push({ id, name: raw });
   db.hist[id] = [];
   db.best[id] = {};
@@ -839,30 +679,29 @@ function addPlayer() {
 }
 function renameCurrent() {
   const raw = $('pname').value.trim().replace(/\s+/g, ' ');
-  if (!raw) { pmsg(t('emptyRename')); return; }
-  if (nameTaken(raw, db.cur)) { pmsg(t('dupName')); $('pname').select(); return; }
+  if (!raw) { pmsg('الاسم لا يمكن أن يكون فارغاً.'); return; }
+  if (nameTaken(raw, db.cur)) { pmsg('هذا الاسم مستخدم بالفعل، اختر اسماً آخر.'); $('pname').select(); return; }
   db.players.find(p => p.id === db.cur).name = raw;
   saveDB();
   setRenaming(false);
   renderPlayers();
-  pmsg(t('renamed'), 'ok');
+  pmsg('تم تغيير الاسم.', 'ok');
 }
 function deleteCurrentPlayer() {
   const id = db.cur;
   stopClock();
   cancelNext();
-  pendingLevel = null;
   db.players = db.players.filter(p => p.id !== id);
   delete db.games[id]; delete db.hist[id]; delete db.best[id];
   if (!db.players.length) {
-    const nid = newPlayerId();
-    db.players.push({ id: nid, name: t('defaultPlayer') });
+    const nid = 'p' + Date.now().toString(36);
+    db.players.push({ id: nid, name: 'لاعب 1' });
     db.hist[nid] = []; db.best[nid] = {};
   }
   db.cur = null;               // verhindert, dass der gelöschte Spieler wieder gespeichert wird
   setRenaming(false);
   switchPlayer(db.players[0].id);
-  pmsg(t('playerDeleted'), 'ok');
+  pmsg('تم حذف اللاعب.', 'ok');
 }
 
 /* Zwei-Schritt-Bestätigung ohne Dialogfenster */
@@ -878,7 +717,7 @@ function armedAction(btn, action) {
   btn._label = btn.textContent;
   btn.dataset.armed = '1';
   btn.classList.add('armed');
-  btn.textContent = t('confirmAgain');
+  btn.textContent = 'اضغط مرة أخرى للتأكيد';
   btn._t = setTimeout(() => {
     btn.dataset.armed = '';
     btn.classList.remove('armed');
@@ -892,7 +731,7 @@ function clearHistoryOne() {
   saveDB();
   renderPlayerInfo();
   render();
-  msg(t('histOne'), 'ok');
+  msg('تم حذف سجل هذا اللاعب.', 'ok');
 }
 function clearHistoryAll() {
   db.players.forEach(p => { db.hist[p.id] = []; db.best[p.id] = {}; });
@@ -900,7 +739,7 @@ function clearHistoryAll() {
   saveDB();
   renderPlayerInfo();
   render();
-  msg(t('histAll'), 'ok');
+  msg('تم حذف سجل جميع اللاعبين.', 'ok');
 }
 
 /* ---------- Speichern: Spielstand laden ---------- */
@@ -960,24 +799,12 @@ board.addEventListener('blur', render);
 
 /* ---------- Buttons ---------- */
 $('undo').onclick = undo;
-$('reset').onclick = () => {
-  if (won) return;
-  path = []; cursor = 0; hintCell = null;
-  moves = 0; hints = 0; elapsed = 0; t0 = null;
-  msg(t('resetMsg'));
-  render();
-  $('time').textContent = fmt(0);
-};
+$('reset').onclick = () => { path = []; hintCell = null; msg('تمت الإعادة. ابدأ من الرقم 1.'); render(); };
 $('hint').onclick = hint;
 $('new').onclick = () => newGame();
-$('again').onclick = () => {
-  if ($('again').dataset.next) goNext();
-  else { $('overlay').classList.remove('show'); newGame(); }
-};
-$('auto').onclick = () => { auto = !auto; markLevel(); saveState(); };
+$('again').onclick = () => { if ($('again').dataset.next) goNext(); else { $('overlay').classList.remove('show'); newGame(); } };
+$('auto').onclick = () => { auto = !auto; markLevel(); render(); };
 document.querySelectorAll('#levels button').forEach(b => b.onclick = () => setLevel(Number(b.dataset.idx)));
-$('langDe').onclick = () => setLang('de');
-$('langAr').onclick = () => setLang('ar');
 $('player').onchange = e => switchPlayer(e.target.value);
 $('padd').onclick = () => (renaming ? renameCurrent() : addPlayer());
 $('pname').addEventListener('keydown', e => {
@@ -994,7 +821,7 @@ setInterval(() => { if (t0 !== null) $('time').textContent = fmt(nowMs()); }, 25
 
 if (!db.players.some(p => p.id === db.cur)) db.cur = db.players[0].id;
 best = db.best[db.cur] = db.best[db.cur] || {};
-applyLang();
+renderPlayers();
 if (!loadState()) setLevel(1);
 renderPlayerInfo();
 </script>
